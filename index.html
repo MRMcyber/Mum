@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Happy 52nd Birthday, Mum. December 23, 1974 – December 23, 2026.">
+  <meta name="theme-color" content="#faf6f0">
+  <title>Happy 52nd Birthday, Mum</title>
+
+  <!-- Quiet Book Typography: Newsreader + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="gate-open">
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Quiet Opening Cover (lets the song play cleanly on first tap) -->
+  <div class="opening-cover" id="opening-cover" role="dialog" aria-modal="true" aria-labelledby="cover-title">
+    <div class="cover-inner">
+      <p class="cover-date">December 23, 1974 &mdash; 2026</p>
+      <h1 class="cover-title" id="cover-title">For you, <em>Mum.</em></h1>
+      <p class="cover-note">
+        Turn your volume up a little. I put together your photos, the birthday song, and a letter for you to read.
+      </p>
+      <div class="cover-actions">
+        <button type="button" class="btn-primary" id="open-with-song-btn">Open with music</button>
+        <button type="button" class="btn-link" id="open-quiet-btn">Open without music</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="site-wordmark">For Mum</a>
+
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#photos" data-nav="photos">Photos</a>
+        <a href="#years" data-nav="years">1974&ndash;2026</a>
+        <a href="#wish" data-nav="wish">Make a wish</a>
+        <a href="#letter" data-nav="letter">Letter</a>
+      </nav>
+
+      <button type="button" class="nav-music-btn" id="nav-music-btn" aria-label="Play or pause birthday song">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
+        </svg>
+        <span id="nav-music-label">Play song</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy fade-in is-visible">
+            <p class="hero-dates">December 23, 1974 &mdash; December 23, 2026</p>
+            <h1 class="hero-title">Happy 52nd Birthday, <em>Mum.</em></h1>
+            <p class="hero-lead">
+              Fifty-two years of showing up, working hard, loving us without making noise about it, and somehow still having the warmest smile in the room.
+            </p>
+            <div class="hero-actions">
+              <a href="#photos" class="btn-primary">See your photos</a>
+              <a href="#letter" class="btn-secondary">Read your letter</a>
+            </div>
+            <p class="hero-countdown" id="hero-countdown" aria-live="polite">
+              <strong id="countdown-main">3 days</strong>
+              <span id="countdown-sub">until December 23, 2026</span>
+            </p>
+          </div>
+
+          <figure class="hero-photo-frame fade-in is-visible">
+            <div class="hero-photo-inner">
+              <img
+                src="assets/photos/mum-purple-gele.jpeg"
+                alt="Mum smiling in a purple and gold gele with a lavender floral outfit."
+              >
+            </div>
+            <figcaption class="hero-photo-caption">
+              <span>Our favorite smile</span>
+              <span>52 today</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Her Photos (Simple, Calm Slideshow) -->
+    <section class="photos-section" id="photos">
+      <div class="container">
+        <div class="photos-head fade-in">
+          <div>
+            <p class="eyebrow">Photos</p>
+            <h2 class="section-heading">A few pictures I love</h2>
+            <p class="section-intro">
+              Every time I look through these, I notice how calm you look. Use the arrows or tap any thumbnail below.
+            </p>
+          </div>
+
+          <label class="add-photo-label" for="add-photo-input">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>Add a photo</span>
+            <input type="file" id="add-photo-input" accept="image/*" multiple class="sr-only">
+          </label>
+        </div>
+
+        <div class="slideshow-layout fade-in" id="slideshow" tabindex="0" aria-label="Slideshow of Mum's photos">
+          <div class="slide-mat">
+            <div class="slide-viewport" id="slide-viewport">
+              <button type="button" class="slide-expand" id="slide-expand-btn" aria-label="View photo full screen" title="Full screen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="slide-meta">
+            <p class="slide-count" id="slide-count">1 of 5</p>
+            <h3 class="slide-caption-title" id="slide-caption-title">Purple gele</h3>
+            <p class="slide-caption-text" id="slide-caption-text">
+              That calm little smile that always makes everything feel okay, no matter what kind of day it has been.
+            </p>
+
+            <div class="slide-progress" aria-hidden="true">
+              <div class="slide-progress-bar" id="slide-progress-bar"></div>
+            </div>
+
+            <div class="slide-controls">
+              <button type="button" class="ctrl-btn" id="prev-btn" aria-label="Previous photo">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"/>
+                </svg>
+              </button>
+              <button type="button" class="ctrl-btn primary" id="play-btn" aria-label="Pause slideshow">
+                <svg id="play-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4" width="4" height="16" rx="1"/>
+                  <rect x="14" y="4" width="4" height="16" rx="1"/>
+                </svg>
+              </button>
+              <button type="button" class="ctrl-btn" id="next-btn" aria-label="Next photo">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"/>
+                </svg>
+              </button>
+              <span class="slide-hint">Space to pause &middot; Swipe on mobile</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="thumb-strip fade-in" id="thumb-strip" aria-label="Choose a photo"></div>
+      </div>
+    </section>
+
+    <!-- 1974 to 2026 -->
+    <section class="years-section" id="years">
+      <div class="reading-col">
+        <div class="years-intro fade-in">
+          <p class="eyebrow">1974 &mdash; 2026</p>
+          <h2 class="section-heading">Fifty-two years</h2>
+          <p class="section-intro">
+            That is a long time to keep caring for people, keep praying, keep starting over when things are hard, and still stay gentle.
+          </p>
+        </div>
+
+        <div class="years-list">
+          <article class="year-row fade-in">
+            <div class="year-label">Dec 23, 1974</div>
+            <div class="year-content">
+              <h3>The beginning</h3>
+              <p>A Monday in late December. None of us were here yet to thank you, so I hope you know how glad we are that you came into this world.</p>
+            </div>
+          </article>
+
+          <article class="year-row fade-in">
+            <div class="year-label">Growing up</div>
+            <div class="year-content">
+              <h3>Becoming who you are</h3>
+              <p>Everything we admire in you now — your patience, your honesty, your sense of dignity, how hard you work — came from years nobody was clapping for you.</p>
+            </div>
+          </article>
+
+          <article class="year-row fade-in">
+            <div class="year-label">Raising us</div>
+            <div class="year-content">
+              <h3>All the quiet things you did</h3>
+              <p>The early mornings. Stretching what you had. Checking if we ate. Remembering small details. Holding everything together even on days you were tired yourself.</p>
+            </div>
+          </article>
+
+          <article class="year-row fade-in">
+            <div class="year-label">Today, 52</div>
+            <div class="year-content">
+              <h3>Right here, still shining</h3>
+              <p>You made it through every hard year and you are still kind, still funny, still ours. I hope this year is gentler on you than all the ones before it.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="years-fact fade-in" id="years-fact">
+          <span><strong id="fact-days">18,993</strong> days lived</span>
+          <span><strong id="fact-months">624</strong> months</span>
+          <span><strong>Monday</strong>, the day you were born</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Make a Wish -->
+    <section class="wish-section" id="wish">
+      <div class="container fade-in">
+        <p class="eyebrow">Make a wish</p>
+        <h2 class="section-heading">Blow out the candles</h2>
+        <p class="section-intro" style="margin-inline:auto">
+          Move near a flame to watch it bend. Tap each candle to blow it out, blow into your microphone, or clear them all at once.
+        </p>
+
+        <div class="cake-stage">
+          <canvas
+            id="cake-canvas"
+            class="cake-canvas"
+            role="img"
+            aria-label="Realistic two-tier buttercream birthday cake garnished with fresh raspberries, blackberries, sliced figs, rosemary, gold flecks, a brass 52 topper, and five flickering beeswax taper candles."
+          ></canvas>
+        </div>
+
+        <p class="wish-status" id="wish-status">Close your eyes for a second first.</p>
+
+        <div class="wish-actions">
+          <button type="button" class="btn-primary" id="blow-all-btn">Blow them all out</button>
+          <button type="button" class="btn-secondary" id="mic-blow-btn">Use microphone</button>
+          <button type="button" class="btn-secondary" id="relight-btn">Relight</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Letter -->
+    <section class="letter-section" id="letter">
+      <div class="container">
+        <div class="letter-intro fade-in">
+          <p class="eyebrow">A letter</p>
+          <h2 class="section-heading">Something I wanted to tell you</h2>
+          <p class="section-intro">
+            Tap the envelope to open it.
+          </p>
+        </div>
+
+        <div class="envelope-wrap fade-in" id="envelope-wrap">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-expanded="false" aria-label="Open Mum's birthday letter">
+            <div class="env-inside" aria-hidden="true"><span>Dear Mum,</span></div>
+            <div class="env-front"></div>
+            <div class="env-flap">
+              <div class="env-seal">52</div>
+            </div>
+          </div>
+          <p class="envelope-note">Click or tap to open</p>
+        </div>
+
+        <div class="letter-sheet-wrap" id="letter-sheet-wrap">
+          <div class="letter-tools">
+            <div class="letter-tool-group">
+              <button type="button" class="tool-btn" id="text-smaller-btn">A&minus;</button>
+              <button type="button" class="tool-btn" id="text-larger-btn">A+</button>
+              <button type="button" class="tool-btn" id="edit-name-btn">Change signature</button>
+            </div>
+            <div class="letter-tool-group">
+              <button type="button" class="tool-btn" id="print-btn">Print</button>
+              <button type="button" class="tool-btn" id="close-letter-btn">Fold back up</button>
+            </div>
+          </div>
+
+          <div class="sig-editor" id="sig-editor">
+            <label for="sig-input" class="sr-only">Your name</label>
+            <input type="text" id="sig-input" placeholder="e.g., Moyin" maxlength="50">
+            <button type="button" class="btn-primary" id="save-sig-btn">Save</button>
+          </div>
+
+          <article class="letter-paper">
+            <p class="letter-date">December 23, 2026</p>
+            <h3 class="letter-greeting">Dear Mum,</h3>
+
+            <div class="letter-body">
+              <p>
+                Happy 52nd birthday.
+              </p>
+              <p>
+                I know we don&rsquo;t always stop and say these things properly on normal days, so I wanted to write it down where you can come back and read it whenever you feel tired or wonder if everything you did was noticed. It was. Every single bit of it.
+              </p>
+              <p>
+                Thank you for all the mornings you woke up and kept going even when nobody asked how you were feeling. Thank you for the prayers you said for us when things weren&rsquo;t easy, for the patience you had when we were hard to deal with, and for loving us in a way that never asked for anything back.
+              </p>
+              <p>
+                I love how you look in these photos. I love your smile when you aren&rsquo;t even trying to pose, and I love that no matter how much time passes, you still carry the same warmth that makes home feel like home.
+              </p>
+              <p>
+                For your new year, I&rsquo;m honestly just praying for simple, good things for you: good health, real rest, peace of mind, plenty of reasons to laugh, and less worry on your shoulders. You&rsquo;ve spent so many years taking care of everybody else. I hope you get to feel taken care of too.
+              </p>
+              <p>
+                I&rsquo;m really proud to be yours. Happy birthday, Mum.
+              </p>
+            </div>
+
+            <div class="letter-signoff">
+              With all my love,
+              <strong id="letter-signature">Your child</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Family Notes -->
+    <section class="notes-section" id="notes">
+      <div class="reading-col">
+        <div class="fade-in">
+          <p class="eyebrow">Leave a note</p>
+          <h2 class="section-heading">Birthday wishes</h2>
+          <p class="section-intro">
+            Anyone visiting can leave a short message for her below.
+          </p>
+        </div>
+
+        <div class="notes-list fade-in" id="notes-list"></div>
+
+        <form class="note-form fade-in" id="note-form">
+          <h3>Add your wish</h3>
+          <div class="form-grid">
+            <input type="text" id="note-name" placeholder="Your name" maxlength="48" required>
+            <input type="text" id="note-relation" placeholder="Who you are to her (optional)" maxlength="40">
+          </div>
+          <textarea id="note-message" rows="3" placeholder="Write something warm for Mum..." maxlength="300" required></textarea>
+          <div>
+            <button type="submit" class="btn-primary">Post message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Happy 52nd Birthday, Mum</strong> &middot; December 23, 1974 &ndash; 2026</p>
+      <div class="footer-links">
+        <a href="#top">Top</a>
+        <a href="#photos">Photos</a>
+        <a href="#letter">Letter</a>
+        <button type="button" id="footer-song-btn">Toggle song</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quiet Bottom-Left Music Pill -->
+  <aside class="music-bar" aria-label="Birthday song player">
+    <button type="button" class="music-play-btn" id="music-play-btn" aria-label="Play Happy Birthday to You">
+      <svg id="music-play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+    </button>
+    <div class="music-meta">
+      <span class="music-name">Happy Birthday to You</span>
+      <span class="music-sub" id="music-sub">Tap play</span>
+    </div>
+    <button type="button" class="music-voice-btn" id="music-voice-btn" title="Switch instrument">Music box</button>
+  </aside>
+
+  <!-- Fullscreen Photo Viewer -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full screen photo">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <div class="lightbox-frame">
+      <img id="lightbox-img" src="assets/photos/mum-purple-gele.jpeg" alt="Mum">
+    </div>
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="cake.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
